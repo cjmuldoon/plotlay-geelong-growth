@@ -1,0 +1,254 @@
+{
+ "years": [
+  2001,
+  2025
+ ],
+ "areas": 23,
+ "total": {
+  "2001": 222969,
+  "2002": 226737,
+  "2003": 229493,
+  "2004": 231658,
+  "2005": 233794,
+  "2006": 236055,
+  "2007": 239456,
+  "2008": 243415,
+  "2009": 247731,
+  "2010": 252091,
+  "2011": 256580,
+  "2012": 261251,
+  "2013": 266726,
+  "2014": 272154,
+  "2015": 278436,
+  "2016": 286384,
+  "2017": 294847,
+  "2018": 303323,
+  "2019": 312221,
+  "2020": 320328,
+  "2021": 327615,
+  "2022": 334169,
+  "2023": 341215,
+  "2024": 348800,
+  "2025": 355990
+ },
+ "added_since_2001": 133021,
+ "growth_pct": 59.7,
+ "south": {
+  "codes": [
+   "203021485",
+   "203021487",
+   "203031489"
+  ],
+  "added": 41559,
+  "share_pct": 31.2
+ },
+ "sa2": [
+  {
+   "code": "203031053",
+   "name": "Torquay",
+   "sa3": "Surf Coast - Bellarine Peninsula",
+   "p2001": 10225,
+   "p2015": 18365,
+   "p2025": 26581,
+   "added": 16356
+  },
+  {
+   "code": "203021487",
+   "name": "Grovedale - Mount Duneed",
+   "sa3": "Geelong",
+   "p2001": 13320,
+   "p2015": 18995,
+   "p2025": 28585,
+   "added": 15265
+  },
+  {
+   "code": "203021485",
+   "name": "Charlemont",
+   "sa3": "Geelong",
+   "p2001": 1177,
+   "p2015": 3209,
+   "p2025": 15110,
+   "added": 13933
+  },
+  {
+   "code": "203031489",
+   "name": "Barwon Heads - Armstrong Creek",
+   "sa3": "Surf Coast - Bellarine Peninsula",
+   "p2001": 3388,
+   "p2015": 7200,
+   "p2025": 15749,
+   "added": 12361
+  },
+  {
+   "code": "203021043",
+   "name": "Lara",
+   "sa3": "Geelong",
+   "p2001": 13075,
+   "p2015": 17996,
+   "p2025": 23952,
+   "added": 10877
+  },
+  {
+   "code": "203021042",
+   "name": "Highton",
+   "sa3": "Geelong",
+   "p2001": 15469,
+   "p2015": 22390,
+   "p2025": 25794,
+   "added": 10325
+  },
+  {
+   "code": "203031490",
+   "name": "Ocean Grove",
+   "sa3": "Surf Coast - Bellarine Peninsula",
+   "p2001": 12208,
+   "p2015": 15547,
+   "p2025": 20792,
+   "added": 8584
+  },
+  {
+   "code": "203031048",
+   "name": "Clifton Springs",
+   "sa3": "Surf Coast - Bellarine Peninsula",
+   "p2001": 10204,
+   "p2015": 13074,
+   "p2025": 17912,
+   "added": 7708
+  },
+  {
+   "code": "203011034",
+   "name": "Bannockburn",
+   "sa3": "Barwon - West",
+   "p2001": 2569,
+   "p2015": 6192,
+   "p2025": 8395,
+   "added": 5826
+  },
+  {
+   "code": "203021044",
+   "name": "Leopold",
+   "sa3": "Geelong",
+   "p2001": 8074,
+   "p2015": 12544,
+   "p2025": 13869,
+   "added": 5795
+  },
+  {
+   "code": "203031051",
+   "name": "Portarlington",
+   "sa3": "Surf Coast - Bellarine Peninsula",
+   "p2001": 5391,
+   "p2015": 7276,
+   "p2025": 10874,
+   "added": 5483
+  },
+  {
+   "code": "203011035",
+   "name": "Golden Plains - South",
+   "sa3": "Barwon - West",
+   "p2001": 5111,
+   "p2015": 6786,
+   "p2025": 8954,
+   "added": 3843
+  },
+  {
+   "code": "203021040",
+   "name": "Geelong West - Hamlyn Heights",
+   "sa3": "Geelong",
+   "p2001": 18634,
+   "p2015": 19756,
+   "p2025": 22415,
+   "added": 3781
+  },
+  {
+   "code": "203021047",
+   "name": "North Geelong - Bell Park",
+   "sa3": "Geelong",
+   "p2001": 13578,
+   "p2015": 14710,
+   "p2025": 15724,
+   "added": 2146
+  },
+  {
+   "code": "203031052",
+   "name": "Point Lonsdale - Queenscliff",
+   "sa3": "Surf Coast - Bellarine Peninsula",
+   "p2001": 4124,
+   "p2015": 4218,
+   "p2025": 6053,
+   "added": 1929
+  },
+  {
+   "code": "203021039",
+   "name": "Geelong",
+   "sa3": "Geelong",
+   "p2001": 11944,
+   "p2015": 12955,
+   "p2025": 13719,
+   "added": 1775
+  },
+  {
+   "code": "203011036",
+   "name": "Winchelsea",
+   "sa3": "Barwon - West",
+   "p2001": 5418,
+   "p2015": 5805,
+   "p2025": 7079,
+   "added": 1661
+  },
+  {
+   "code": "203031049",
+   "name": "Lorne - Anglesea",
+   "sa3": "Surf Coast - Bellarine Peninsula",
+   "p2001": 4748,
+   "p2015": 5211,
+   "p2025": 6307,
+   "added": 1559
+  },
+  {
+   "code": "203021486",
+   "name": "Corio - Lovely Banks",
+   "sa3": "Geelong",
+   "p2001": 17178,
+   "p2015": 17949,
+   "p2025": 18486,
+   "added": 1308
+  },
+  {
+   "code": "203021045",
+   "name": "Newcomb - Moolap",
+   "sa3": "Geelong",
+   "p2001": 13933,
+   "p2015": 14858,
+   "p2025": 15187,
+   "added": 1254
+  },
+  {
+   "code": "203021037",
+   "name": "Belmont",
+   "sa3": "Geelong",
+   "p2001": 14160,
+   "p2015": 14175,
+   "p2025": 15227,
+   "added": 1067
+  },
+  {
+   "code": "203021046",
+   "name": "Newtown (Vic.)",
+   "sa3": "Geelong",
+   "p2001": 9774,
+   "p2015": 10368,
+   "p2025": 10393,
+   "added": 619
+  },
+  {
+   "code": "203021488",
+   "name": "Norlane",
+   "sa3": "Geelong",
+   "p2001": 9267,
+   "p2015": 8857,
+   "p2025": 8833,
+   "added": -434
+  }
+ ]
+}

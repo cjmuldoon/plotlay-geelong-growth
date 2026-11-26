@@ -1,0 +1,3 @@
+relationship 24d328ae-0ec4-fb47-8aa1-b6f6e419f888
+	fromColumn: PeopleByYear.sa2_code
+	toColumn: Areas.sa2_code

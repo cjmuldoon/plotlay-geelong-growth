@@ -1,0 +1,29 @@
+Where did Geelong's 133,000 new people go?
+Copyright 2026 Craig Muldoon. Made with Plotlay (https://www.getplotlay.com).
+
+This repository contains code, data we made, and data from the sources below.
+
+CODE
+  The notebook and the Power BI project (its Power Query, DAX and report files) are licensed under the MIT licence
+  (LICENSE).
+
+DATA WE MADE
+  The tables in data/tables/, the area shapes in data/geometry/, data/numbers.json and the visuals are licensed under
+  Creative Commons Attribution 4.0 International (LICENSE-DATA). Please credit: "Geelong growth: Plotlay
+  (getplotlay.com), from ABS data". They are made from the sources below, whose credits also apply.
+
+UPSTREAM SOURCES
+
+  Australian Bureau of Statistics, Regional population, 2024-25 (cat. 3218.0), data cube 32180DS0003, Table 1:
+  estimated resident population by Statistical Area Level 2, 30 June 2001 to 2025 (2025 preliminary). Licensed under
+  CC BY 4.0. https://www.abs.gov.au/statistics/people/population/regional-population/latest-release
+    Changes: the 23 SA2s of the Geelong SA4 (203) kept; read into a table by area and year; people added since 2001
+    and growth worked out.
+
+  Australian Bureau of Statistics, Australian Statistical Geography Standard (ASGS) Edition 3: Statistical Areas
+  Level 2, 2021. Based on ABS data, licensed under CC BY 4.0. Simplified and converted by Plotlay.
+
+  The visuals are drawn on Plotlay's Dusk base map: (c) OpenStreetMap contributors, ODbL 1.0, tiles Protomaps.
+  Place names in Archivo Black, SIL Open Font License 1.1.
+
+This is independent work using open data. It is not endorsed by the Australian Bureau of Statistics.

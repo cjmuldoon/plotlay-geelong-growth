@@ -1,0 +1,144 @@
+table Areas
+	lineageTag: 7eb1f1bb-af31-ea92-b0c7-272b2b363ee1
+
+	/// Estimated resident population at 30 June 2001
+	measure 'People 2001' = SUM ( Areas[people_2001] )
+		formatString: #,0
+		lineageTag: ff0c8ee0-05c5-77d5-5f12-a21f212bd98a
+
+	/// Estimated resident population at 30 June 2025 (preliminary)
+	measure 'People 2025' = SUM ( Areas[people_2025] )
+		formatString: #,0
+		lineageTag: 69f7ab3a-0171-c352-3196-79c40ad5349d
+
+	/// People added since 2001
+	measure 'People added' = SUM ( Areas[added_since_2001] )
+		formatString: #,0
+		lineageTag: 4c1e1991-7d46-9ab3-f519-cb7b476c1d75
+
+	/// Growth since 2001
+	measure Growth = DIVIDE ( [People added], [People 2001] )
+		formatString: 0.0%
+		lineageTag: 7d97c79e-5524-a255-5ab3-ac7c6f0eb251
+
+	/// The share of the growth in Charlemont, Grovedale and Mount Duneed, and Barwon Heads and Armstrong Creek
+	measure 'Southern edge share' = DIVIDE ( CALCULATE ( [People added], Areas[southern_edge] = "yes" ), [People added] )
+		formatString: 0.0%
+		lineageTag: d29d5296-1129-0ee2-626c-66d7b76da8cd
+
+	column sa2_code
+		dataType: string
+		lineageTag: c6ba2109-8f25-b2c1-55b5-5d139cff4b9a
+		summarizeBy: none
+		sourceColumn: sa2_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column sa2_name
+		dataType: string
+		lineageTag: 354ccbf9-a58a-61a5-2351-239008f6900f
+		summarizeBy: none
+		sourceColumn: sa2_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column sa3_name
+		dataType: string
+		lineageTag: a53a1ae8-35fb-b3db-3548-bbf2a5ffd3d2
+		summarizeBy: none
+		sourceColumn: sa3_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column area_km2
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 09ec6761-ca25-8d47-324b-884d23fb8f70
+		summarizeBy: none
+		sourceColumn: area_km2
+
+		annotation SummarizationSetBy = Automatic
+
+	column people_2001
+		dataType: int64
+		formatString: #,0
+		lineageTag: c5870e1f-9829-f51b-0657-45a96de76945
+		summarizeBy: none
+		sourceColumn: people_2001
+
+		annotation SummarizationSetBy = Automatic
+
+	column people_2015
+		dataType: int64
+		formatString: #,0
+		lineageTag: 177b4916-9331-d492-d76f-ec474ca3b631
+		summarizeBy: none
+		sourceColumn: people_2015
+
+		annotation SummarizationSetBy = Automatic
+
+	column people_2025
+		dataType: int64
+		formatString: #,0
+		lineageTag: f70b5725-2f11-b4f7-6591-4e1e3c731095
+		summarizeBy: none
+		sourceColumn: people_2025
+
+		annotation SummarizationSetBy = Automatic
+
+	column added_since_2001
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0bb98f9a-1ee8-c278-6272-cadb0bdef415
+		summarizeBy: none
+		sourceColumn: added_since_2001
+
+		annotation SummarizationSetBy = Automatic
+
+	column growth_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: 8539f557-bdb8-127b-655c-3817066c5b6e
+		summarizeBy: none
+		sourceColumn: growth_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column southern_edge
+		dataType: string
+		lineageTag: 0d73c3f0-9552-86da-f158-6251afa93332
+		summarizeBy: none
+		sourceColumn: southern_edge
+
+		annotation SummarizationSetBy = Automatic
+
+	column lat
+		dataType: double
+		formatString: 0.00000
+		lineageTag: 8b37b9ed-e4e0-1f40-d64f-253f0e61994a
+		summarizeBy: none
+		sourceColumn: lat
+
+		annotation SummarizationSetBy = Automatic
+
+	column lng
+		dataType: double
+		formatString: 0.00000
+		lineageTag: 633db2ec-6862-99ac-cd3c-d0ef575db581
+		summarizeBy: none
+		sourceColumn: lng
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Areas = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(GetFile("tables/areas.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Promoted, {"sa2_code", "sa2_name", "sa3_name", "area_km2", "people_2001", "people_2015", "people_2025", "added_since_2001", "growth_pct", "southern_edge", "lat", "lng"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"sa2_code", type text}, {"sa2_name", type text}, {"sa3_name", type text}, {"area_km2", type number}, {"people_2001", Int64.Type}, {"people_2015", Int64.Type}, {"people_2025", Int64.Type}, {"added_since_2001", Int64.Type}, {"growth_pct", type number}, {"southern_edge", type text}, {"lat", type number}, {"lng", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,63 @@
+table PeopleByYear
+	lineageTag: 943da165-3323-03c0-c5e7-8bb6e9ea6aa5
+
+	/// Estimated resident population at 30 June
+	measure 'Total people' = SUM ( PeopleByYear[people] )
+		formatString: #,0
+		lineageTag: 68cadfdf-9f45-09f0-d059-6eba80558c82
+
+	column sa2_code
+		dataType: string
+		lineageTag: cbc85522-4494-7fec-1282-6c067bb65b77
+		summarizeBy: none
+		sourceColumn: sa2_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column sa2_name
+		dataType: string
+		lineageTag: 5fc8fd4f-a69b-9f8e-a0d7-3daf96620a60
+		summarizeBy: none
+		sourceColumn: sa2_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 07a22b46-6510-8dcd-2705-25c42c83864a
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column people
+		dataType: int64
+		formatString: #,0
+		lineageTag: bb01a561-6006-727c-c0c4-86d86f7df3f4
+		summarizeBy: none
+		sourceColumn: people
+
+		annotation SummarizationSetBy = Automatic
+
+	column added_since_2001
+		dataType: int64
+		formatString: #,0
+		lineageTag: 1254da44-2dc2-4d69-5132-47f356d8f0a2
+		summarizeBy: none
+		sourceColumn: added_since_2001
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PeopleByYear = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(GetFile("tables/people_by_year.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Promoted, {"sa2_code", "sa2_name", "year", "people", "added_since_2001"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"sa2_code", type text}, {"sa2_name", type text}, {"year", Int64.Type}, {"people", Int64.Type}, {"added_since_2001", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
